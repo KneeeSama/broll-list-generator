@@ -55,3 +55,36 @@ export function download(filename, content, mime = 'text/plain;charset=utf-8') {
   a.click()
   URL.revokeObjectURL(url)
 }
+
+/**
+ * 复制文本到剪贴板，兼容非安全上下文（纯 HTTP、非 localhost）。
+ * 优先用 Clipboard API，不可用时降级到 execCommand。
+ * @returns {Promise<boolean>} 是否成功
+ */
+export async function copyText(text) {
+  // 安全上下文优先
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text)
+      return true
+    } catch {
+      /* 落到降级方案 */
+    }
+  }
+  // 降级：临时 textarea + execCommand（HTTP 下可用）
+  try {
+    const ta = document.createElement('textarea')
+    ta.value = text
+    ta.style.position = 'fixed'
+    ta.style.top = '-9999px'
+    ta.style.opacity = '0'
+    document.body.appendChild(ta)
+    ta.focus()
+    ta.select()
+    const ok = document.execCommand('copy')
+    document.body.removeChild(ta)
+    return ok
+  } catch {
+    return false
+  }
+}

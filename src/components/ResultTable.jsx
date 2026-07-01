@@ -2,6 +2,7 @@ import { Search, Copy, Check } from 'lucide-react'
 import { useState } from 'react'
 import { shotTypeStyle } from '../lib/constants.js'
 import { buildSearchUrl } from '../lib/constants.js'
+import { copyText } from '../lib/export.js'
 
 function KeywordChip({ word }) {
   return (
@@ -22,10 +23,12 @@ function CopyBtn({ text }) {
   const [done, setDone] = useState(false)
   return (
     <button
-      onClick={() => {
-        navigator.clipboard.writeText(text)
-        setDone(true)
-        setTimeout(() => setDone(false), 1200)
+      onClick={async () => {
+        const ok = await copyText(text)
+        if (ok) {
+          setDone(true)
+          setTimeout(() => setDone(false), 1200)
+        }
       }}
       className="grid h-7 w-7 place-items-center rounded-lg text-slate-400 transition hover:bg-white/10 hover:text-slate-200"
       title="复制本行关键词"
