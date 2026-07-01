@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============ 主题变量（膝盖创意工坊 · 液态玻璃） ============ */
+:root,
+html[data-theme='dark'] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --primary: #6366f1;
+  --accent: #818cf8;
+  --muted: #64748b;
+
+  --text-100: #f1f5f9;
+  --text-300: #cbd5e1;
+  --text-400: #94a3b8;
+  --text-500: #64748b;
+
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-highlight: rgba(255, 255, 255, 0.15);
+  --nav-bg: rgba(15, 23, 42, 0.3);
+  --popover-bg: rgba(15, 23, 42, 0.8);
+  --input-bg: rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme='light'] {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --primary: #4f46e5;
+  --accent: #4f46e5;
+  --muted: #475569;
+
+  --text-100: #0f172a;
+  --text-300: #334155;
+  --text-400: #475569;
+  --text-500: #64748b;
+
+  --card-bg: rgba(255, 255, 255, 0.65);
+  --card-border: rgba(15, 23, 42, 0.08);
+  --card-highlight: rgba(255, 255, 255, 0.6);
+  --nav-bg: rgba(255, 255, 255, 0.6);
+  --popover-bg: rgba(255, 255, 255, 0.96);
+  --input-bg: rgba(255, 255, 255, 0.7);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-300);
+  font-family: system-ui, -apple-system, 'Microsoft YaHei', 'Segoe UI', Roboto,
+    sans-serif;
+  min-height: 100vh;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* 页面背景：三层 radial 渐变 + 光斑 */
+.page-bg::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.15), transparent 40%),
+    radial-gradient(circle at 80% 30%, rgba(168, 85, 247, 0.15), transparent 40%),
+    radial-gradient(circle at 50% 80%, rgba(56, 189, 248, 0.15), transparent 40%);
+  pointer-events: none;
+}
+
+.blob {
+  position: fixed;
+  width: 18rem;
+  height: 18rem;
+  border-radius: 9999px;
+  filter: blur(100px);
+  mix-blend-mode: screen;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* ============ 液态玻璃组件 ============ */
+.liquid-nav {
+  background: var(--nav-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: backdrop-filter 0.3s ease, background 0.3s ease;
+}
+
+.liquid-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--card-border);
+  border-top-color: var(--card-highlight);
+  border-left-color: var(--card-highlight);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.liquid-card-hover:hover {
+  transform: translateY(-5px) scale(1.01);
+  box-shadow:
+    0 14px 40px -10px rgba(99, 102, 241, 0.5),
+    0 0 20px rgba(168, 85, 247, 0.3);
+  border-color: rgba(139, 92, 246, 0.3);
+}
+
+.popover {
+  background: var(--popover-bg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.field {
+  background: var(--input-bg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: var(--text-100);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+html[data-theme='light'] .field {
+  border-color: rgba(15, 23, 42, 0.12);
+}
+.field:focus {
+  border-color: var(--primary);
+}
+.field::placeholder {
+  color: var(--text-500);
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.3);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #818cf8 0%, #c084fc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 8px rgba(129, 140, 248, 0.3));
+}

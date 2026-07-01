@@ -1,0 +1,10 @@
+node_modules
+.DS_Store
+*.local
+.vite
+
+# 工坊整体规划文档，不随单个工具仓库公开
+膝盖工坊-新工具开发计划.md
+
+# 编辑器配置
+.vscode/
